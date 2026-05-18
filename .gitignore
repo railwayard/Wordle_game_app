@@ -1,0 +1,20 @@
+# Build folders
+bin/
+obj/
+
+# Database
+*.db
+
+# User secrets / configs
+appsettings.Development.json
+
+# OS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Ignore frontend libraries
+wwwroot/lib/
+wwwroot/lib/**

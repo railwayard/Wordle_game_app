@@ -1,0 +1,196 @@
+@model dotnetWebApp.Models.GameViewModel
+
+@{
+    ViewData["Title"] = "Wordle";
+}
+
+<link rel="stylesheet" href="~/css/game.css" />
+
+<div class="game">
+
+    <div class="top-bar">
+        <div class="icon">?</div>
+
+        <h1 class="title">WORDLE</h1>
+
+        <div class="icons">
+            <span>📊</span>
+            <span>⚙️</span>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="board" class="board">
+
+        @for (int row = 0; row < 6; row++)
+        {
+            <div class="board-row">
+
+                @for (int col = 0; col < 5; col++)
+                {
+                    string letter = "";
+                    string color = "";
+
+                    if (row < Model.Guesses.Count)
+                    {
+                        letter = Model.Guesses[row][col]
+                            .ToString()
+                            .ToUpper();
+
+                        color = Model.Results[row][col];
+                    }
+
+                    <div class="tile @color"
+                         data-row="@row"
+                         data-col="@col">
+                        @letter
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+    <div class="keyboard">
+
+        <div class="keyboard-row">
+            <button class="key">Q</button>
+            <button class="key">W</button>
+            <button class="key">E</button>
+            <button class="key">R</button>
+            <button class="key">T</button>
+            <button class="key">Y</button>
+            <button class="key">U</button>
+            <button class="key">I</button>
+            <button class="key">O</button>
+            <button class="key">P</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key">A</button>
+            <button class="key">S</button>
+            <button class="key">D</button>
+            <button class="key">F</button>
+            <button class="key">G</button>
+            <button class="key">H</button>
+            <button class="key">J</button>
+            <button class="key">K</button>
+            <button class="key">L</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key big-key" id="enter-btn">
+                ENTER
+            </button>
+
+            <button class="key">Z</button>
+            <button class="key">X</button>
+            <button class="key">C</button>
+            <button class="key">V</button>
+            <button class="key">B</button>
+            <button class="key">N</button>
+            <button class="key">M</button>
+
+            <button class="key big-key" id="backspace-btn">
+                ⌫
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let currentGuess = "";
+    let currentRow = @Model.Guesses.Count;
+
+    const tiles = document.querySelectorAll(".tile");
+
+    function updateBoard() {
+
+        for (let i = 0; i < 5; i++) {
+
+            const tile = document.querySelector(
+                `[data-row="${currentRow}"][data-col="${i}"]`
+            );
+
+            if (!tile) continue;
+
+            tile.textContent = currentGuess[i] || "";
+        }
+    }
+
+    function typeLetter(letter) {
+
+        if (currentGuess.length >= 5) return;
+
+        currentGuess += letter;
+
+        updateBoard();
+    }
+
+    function deleteLetter() {
+
+        currentGuess = currentGuess.slice(0, -1);
+
+        updateBoard();
+    }
+
+    async function submitGuess() {
+
+        if (currentGuess.length !== 5) return;
+
+        const response = await fetch('/Game/CheckAjax', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                guess: currentGuess
+            })
+        });
+
+        const data = await response.json();
+
+        location.reload();
+    }
+
+    document.addEventListener("keydown", (e) => {
+
+        const key = e.key.toUpperCase();
+
+        if (/^[A-Z]$/.test(key)) {
+            typeLetter(key);
+        }
+
+        if (e.key === "Backspace") {
+            deleteLetter();
+        }
+
+        if (e.key === "Enter") {
+            submitGuess();
+        }
+    });
+
+    document.querySelectorAll(".key").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+            const key = btn.textContent.trim();
+
+            if (key === "ENTER") {
+                submitGuess();
+                return;
+            }
+
+            if (key === "⌫") {
+                deleteLetter();
+                return;
+            }
+
+            typeLetter(key);
+        });
+    });
+</script>

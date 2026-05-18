@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    background: #121213;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.game {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.top-bar {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 52px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin: 0;
+}
+
+.icon,
+.icons span {
+    font-size: 28px;
+    color: white;
+}
+
+.icons {
+    display: flex;
+    gap: 18px;
+}
+
+.divider {
+    height: 1px;
+    background: #3a3a3c;
+}
+
+.board {
+    width: 350px;
+    margin: 25px auto;
+}
+
+.board-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.tile {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #3a3a3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: #121213;
+    color: white;
+}
+
+.green {
+    background: #6aaa64;
+    border: none;
+}
+
+.yellow {
+    background: #c9b458;
+    border: none;
+}
+
+.gray {
+    background: #3a3a3c;
+    border: none;
+}
+
+.keyboard {
+    width: 95%;
+    max-width: 520px;
+    margin: 35px auto;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.key {
+    height: 58px;
+    min-width: 43px;
+    border: none;
+    border-radius: 4px;
+    background: #818384;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.big-key {
+    min-width: 80px;
+}
